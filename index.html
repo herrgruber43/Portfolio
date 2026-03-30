@@ -1,0 +1,319 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pumpolino</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --soft:#f6f6f6;
+  --red:#b71c1c;
+  --blue:#0d47a1;
+  --border:2px solid #0a0a0a;
+
+  --font-display:'DM Serif Display', serif;
+  --font-body:'DM Sans', sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  background:var(--white);
+  color:var(--black);
+}
+
+/* ───────── FRAME ───────── */
+.frame-left{
+  position:fixed;left:0;top:0;bottom:0;width:10px;background:var(--black);
+}
+.frame-top{
+  position:fixed;left:0;right:0;top:0;height:10px;background:var(--black);
+}
+
+/* ───────── HEADER ───────── */
+header{
+  display:grid;
+  grid-template-columns:320px 1fr 140px;
+  border-bottom:var(--border);
+  padding-top:10px;
+}
+
+/* LOGO AREA */
+.logo-wrap{
+  border-right:var(--border);
+  padding:28px 28px 20px 28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+}
+
+.logo-wrap::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:6px;
+  background:var(--red);
+}
+
+.logo{
+  font-family:var(--font-display);
+  font-size:42px;
+  letter-spacing:-0.04em;
+  line-height:0.95;
+  cursor:pointer;
+}
+
+.logo em{
+  color:var(--red);
+  position:relative;
+}
+
+.logo em::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;left:0;width:100%;height:3px;
+  background:var(--red);
+}
+
+.logo-sub{
+  font-size:9px;
+  letter-spacing:0.28em;
+  color:#999;
+  margin-top:10px;
+}
+
+/* TAGLINE */
+.tagline{
+  border-top:var(--border);
+  padding:18px 28px;
+  font-family:var(--font-display);
+  font-size:16px;
+  color:#bbb;
+  font-style:italic;
+}
+
+/* NAV */
+nav{
+  border-left:var(--border);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:24px;
+}
+nav a{
+  font-size:9px;
+  letter-spacing:0.35em;
+  text-decoration:none;
+  color:#999;
+}
+nav a:hover{color:var(--black);}
+
+/* ───────── MAIN ───────── */
+main{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:70vh;
+}
+
+/* PANEL */
+.panel{
+  padding:80px 70px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:all .4s ease;
+}
+
+.panel:hover{
+  background:var(--soft);
+}
+
+.panel small{
+  font-size:9px;
+  letter-spacing:0.35em;
+  color:#bbb;
+  margin-bottom:40px;
+}
+
+.panel h1{
+  font-family:var(--font-display);
+  font-size:64px;
+  line-height:0.95;
+  letter-spacing:-0.04em;
+}
+
+.panel p{
+  margin-top:20px;
+  font-size:14px;
+  color:#777;
+  font-style:italic;
+  max-width:320px;
+}
+
+.panel span{
+  margin-top:40px;
+  font-size:9px;
+  letter-spacing:0.4em;
+  color:#bbb;
+}
+
+/* DIVIDER */
+.divider{
+  width:4px;
+  background:var(--black);
+  position:absolute;
+  left:50%;
+  top:0;bottom:0;
+}
+
+/* ───────── FOOTER ───────── */
+footer{
+  border-top:var(--border);
+  padding:20px 70px;
+  display:flex;
+  justify-content:space-between;
+  color:#bbb;
+  font-size:9px;
+  letter-spacing:0.25em;
+}
+
+/* ───────── CONTACT ───────── */
+.contact{
+  display:none;
+  padding:80px;
+}
+
+.contact.active{display:block;}
+
+.contact h1{
+  font-family:var(--font-display);
+  font-size:56px;
+  margin-bottom:20px;
+}
+
+form{
+  max-width:500px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+input, textarea{
+  border:none;
+  border-bottom:2px solid #ddd;
+  padding:10px 0;
+  font-size:14px;
+  font-family:var(--font-body);
+}
+
+input:focus, textarea:focus{
+  border-color:var(--black);
+  outline:none;
+}
+
+button{
+  margin-top:20px;
+  padding:16px;
+  border:var(--border);
+  background:var(--black);
+  color:white;
+  font-size:9px;
+  letter-spacing:0.4em;
+  cursor:pointer;
+}
+
+button:hover{
+  background:var(--red);
+}
+
+/* MOBILE */
+@media(max-width:800px){
+  header{grid-template-columns:1fr;}
+  nav{display:none;}
+  main{grid-template-columns:1fr;}
+  .divider{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame-left"></div>
+<div class="frame-top"></div>
+
+<header>
+  <div>
+    <div class="logo-wrap">
+      <div class="logo" onclick="home()">pump<em>o</em>lino</div>
+      <div class="logo-sub">pumpolino.com</div>
+    </div>
+    <div class="tagline">Precision, applied.</div>
+  </div>
+
+  <div></div>
+
+  <nav>
+    <a href="#" onclick="contact()">CONTACT</a>
+  </nav>
+</header>
+
+<main id="home">
+
+<div class="panel">
+  <div>
+    <small>01</small>
+    <h1>Process &<br>Intelligence</h1>
+    <p>We work where complexity asks for calm.</p>
+  </div>
+  <span>ENTER →</span>
+</div>
+
+<div class="panel">
+  <div>
+    <small>02</small>
+    <h1>Art &<br>Provenance</h1>
+    <p>We work where meaning asks for discretion.</p>
+  </div>
+  <span>ENTER →</span>
+</div>
+
+</main>
+
+<div class="contact" id="contact">
+  <h1>Write to us.</h1>
+
+  <form>
+    <input placeholder="Name" required>
+    <input placeholder="Email" required>
+    <textarea placeholder="Message"></textarea>
+    <button>Send message →</button>
+  </form>
+</div>
+
+<footer>
+  <span>by appointment</span>
+  <span>pumpolino</span>
+</footer>
+
+<script>
+function contact(){
+  document.getElementById('home').style.display='none';
+  document.getElementById('contact').classList.add('active');
+}
+
+function home(){
+  document.getElementById('home').style.display='grid';
+  document.getElementById('contact').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
+```
